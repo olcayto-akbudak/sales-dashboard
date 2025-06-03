@@ -1,0 +1,1 @@
+EXEC GetMonthlySalesReport '2025-01-01', '2025-06-30';
