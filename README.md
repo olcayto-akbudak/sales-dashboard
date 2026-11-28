@@ -1,34 +1,37 @@
-# 📊 Dynamic Excel Sales Dashboard (SQL-Powered)
+# Aylık Satış Raporu: SQL Server
 
-This project is a dynamic and interactive Excel dashboard connected to a SQL Server database. It uses a stored procedure to retrieve monthly sales summaries between date ranges and visualize them in Excel with slicers and charts.
+Satışları aylara göre özetleyen SQL Server saklı yordamı, örnek sorgu ve örnek veri.
 
-## 🔧 Features
-- Dynamic SQL Stored Procedure (`GetMonthlySalesReport`)
-- Excel Dashboard with slicer support (monthly filtering)
-- Total revenue, order count, average order value
-- Line chart for monthly trends
-- Designed for analysis and decision support
+## Depodaki dosyalar
 
-## 📁 Files
-- `sample_data.sql`: Inserts 50 sample records into `Sales` table
-- `Create_Procedure_GetMonthlySalesReport.sql`: Creates the procedure for monthly sales report
-- `Monthly_Sales_Report.sql`: Sample query using the procedure
-- `sales_dashboard.xlsx`: Fully interactive dashboard
-- `/screenshots/dashboard_preview.png`: Dashboard preview
+| Dosya | İçerik |
+| --- | --- |
+| `sample_data.sql` | `Sales` tablosu için 50 örnek kayıt |
+| `Create_Procedure_GetMonthlySalesReport.sql` | `GetMonthlySalesReport` saklı yordamı |
+| `Monthly_Sales_Report.sql` | Saklı yordamı çalıştıran örnek sorgu |
 
-## ▶️ Usage
-1. Run `sample_data.sql` in your SQL Server
-2. Run `Create_Procedure_GetMonthlySalesReport.sql` to create the procedure
-3. Use `sales_dashboard.xlsx` to connect and visualize data
-4. Update the query in Excel to point to your server/database
+## Rapor neyi gösterir?
 
-## 📷 Preview
+Seçilen tarih aralığındaki her ay için:
 
-![Dashboard Preview](screenshots/dashboard_preview.png)
+- `TotalOrders`: kayıt sayısı
+- `TotalRevenue`: `Quantity × UnitPrice` toplamı
+- `AvgOrderValue`: kayıt başına ortalama tutar
 
-## 🧠 Technologies
-- SQL Server (T-SQL)
-- Microsoft Excel (Power Query, PivotTable, Slicers)
-- GitHub
+## Çalıştırma
 
----
+1. Bir SQL Server test veritabanında `Sales` tablosunu oluşturun. Betikler `ProductName`, `Category`, `Quantity`, `UnitPrice` ve `SaleDate` sütunlarını bekler. Tabloyu oluşturan betik depoda yoktur.
+2. `sample_data.sql` dosyasını çalıştırın.
+3. `Create_Procedure_GetMonthlySalesReport.sql` dosyasını çalıştırın.
+4. `Monthly_Sales_Report.sql` dosyasını çalıştırın. Örnek sorgu şöyledir:
+
+```sql
+EXEC GetMonthlySalesReport '2025-01-01', '2025-06-30';
+```
+
+## Sınırlar
+
+- Excel panosu ve ekran görüntüsü depoda yer almaz. Sorgu sonucu Excel, Power BI veya başka bir raporlama aracına aktarılabilir.
+- Her satır bir sipariş sayılır. Bir sipariş birden fazla satırdan oluşuyorsa `TotalOrders` ve `AvgOrderValue` gerçek sipariş değerlerini göstermez.
+- İade, indirim, vergi ve para birimi hesaba katılmaz.
+- `SaleDate` saat bilgisi içeriyorsa `BETWEEN`, bitiş gününün gece yarısından sonraki kayıtlarını dışarıda bırakabilir.
